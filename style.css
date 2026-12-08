@@ -1,0 +1,224 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff0f6;color:#493b48;font-family:"Cairo",sans-serif;overflow-x:hidden}
+
+/* ================= WOW BACKGROUND ================= */
+.bg-fx{
+  position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:linear-gradient(125deg,#ffe0ee,#f0dcff,#ffe8da,#dcefff,#ffe0ee);
+  background-size:300% 300%;
+  animation:gradShift 18s ease infinite;
+}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.7;will-change:transform}
+.b1{width:48vmax;height:48vmax;left:-12vmax;top:-14vmax;background:#ff9fca;animation:float1 24s ease-in-out infinite}
+.b2{width:42vmax;height:42vmax;right:-12vmax;top:8vh;background:#c4a5ff;animation:float2 28s ease-in-out infinite}
+.b3{width:44vmax;height:44vmax;left:18vw;bottom:-18vmax;background:#ffc7a0;animation:float3 26s ease-in-out infinite}
+.b4{width:30vmax;height:30vmax;right:12vw;bottom:-6vmax;background:#a6d6ff;animation:float1 32s ease-in-out infinite reverse}
+.bg-dots{
+  position:absolute;inset:0;opacity:.5;
+  background:radial-gradient(#b17e9d55 1.2px,transparent 1.6px) 0 0/30px 30px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 78%);
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 78%);
+}
+#sparkles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cursor-glow{
+  position:fixed;left:0;top:0;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,190,220,.25) 45%,transparent 70%);
+  transition:opacity .4s;will-change:transform;
+}
+@keyframes gradShift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(8vw,6vh) scale(1.12)}66%{transform:translate(-4vw,10vh) scale(.94)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-10vw,8vh) scale(1.1)}70%{transform:translate(4vw,-6vh) scale(.92)}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1)}35%{transform:translate(10vw,-8vh) scale(1.08)}70%{transform:translate(-8vw,-3vh) scale(.95)}}
+
+/* ================= TOP ================= */
+.announcement{
+  text-align:center;color:#fff;padding:8px 12px;font-size:12px;letter-spacing:.4px;
+  background:linear-gradient(90deg,#c98bb0,#a97998,#8f7bd6,#c98bb0);background-size:300% 100%;
+  animation:shimmerBar 10s linear infinite;
+}
+@keyframes shimmerBar{0%{background-position:0 0}100%{background-position:300% 0}}
+.header{
+  min-height:84px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(255,250,252,.62);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 6px 30px #b07a9a14;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#79566d;font-family:"Playfair Display",serif;font-size:25px;font-weight:700;letter-spacing:1px}
+.brand-mark{width:39px;height:39px;border:1px solid #bd91aa;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#a87998;background:#ffffff80}
+.brand small{display:block;font:8px "Cairo";letter-spacing:2px;color:#aa8b9e;margin-top:-3px}
+.header nav{display:flex;gap:30px}
+.header nav a{color:#6f5b6a;text-decoration:none;font-size:13px;position:relative;padding:4px 0}
+.header nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff8fc0,#a97bff);transform:scaleX(0);transition:transform .3s}
+.header nav a:hover{color:#b77d9e}
+.header nav a:hover::after{transform:scaleX(1)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:30px;background:rgba(255,255,255,.7);border:1px solid #ecdbe5;direction:ltr}
+.lang button{border:0;background:transparent;font:700 11px "Cairo",sans-serif;color:#8e6682;padding:6px 11px;border-radius:20px;cursor:pointer;transition:.2s}
+.lang button:hover{background:#f5e5ed}
+.lang button[aria-pressed="true"]{background:linear-gradient(135deg,#b783a3,#8f7bd6);color:#fff;box-shadow:0 4px 12px #8f6a9a40}
+.bag{background:#f5e5ed;color:#805b72;padding:10px 17px;border-radius:30px;text-decoration:none;font-size:12px;white-space:nowrap}
+.bag span{font-size:17px;margin-inline-start:7px}
+
+/* ================= HERO ================= */
+.hero{min-height:490px;padding:70px 10%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;background:transparent;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#b17e9d;font-weight:700}
+.hero h1{font-size:43px;line-height:1.55;margin:12px 0;color:#594455}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,#b47d9e,#ff6fae,#8f6bff,#ff9a6f,#b47d9e);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:shimmerText 7s linear infinite;
+}
+@keyframes shimmerText{0%{background-position:0 0}100%{background-position:300% 0}}
+.hero-copy p{max-width:490px;color:#7e6c7a;font-size:14px;line-height:2.1;margin:0 0 24px}
+.primary-btn,.outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;border:0;text-decoration:none;border-radius:30px;padding:13px 24px;background:linear-gradient(135deg,#b783a3,#a97998 50%,#8f7bd6);color:white;font-family:inherit;font-size:13px;cursor:pointer;transition:.25s;box-shadow:0 10px 24px #a979983a}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #8f7bd655;filter:brightness(1.05)}
+.primary-btn .arrow{font-size:18px}
+.hero-note{font-size:11px;color:#8d7285;margin-top:22px}
+.hero-note span{color:#bc8ba8;font-size:19px;vertical-align:middle;margin-inline-end:6px}
+.hero-art{height:340px;position:relative;display:grid;place-items:center}
+.art-orbit{position:absolute;border:1px solid #d9b6cc;border-radius:50%;transform:rotate(-18deg);animation:spinA 30s linear infinite}
+.orbit-one{width:310px;height:260px}
+.orbit-two{width:260px;height:320px;transform:rotate(40deg);animation:spinB 38s linear infinite}
+@keyframes spinA{to{transform:rotate(342deg)}}
+@keyframes spinB{to{transform:rotate(400deg)}}
+.hero-center{
+  width:205px;height:205px;border-radius:50%;position:relative;
+  background:linear-gradient(145deg,#f9e3ee,#fff8fb);
+  box-shadow:0 18px 55px #b88ba540,0 0 70px #ff9fca55;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;color:#986e88;
+  animation:bob 5s ease-in-out infinite;
+}
+.hero-center::before{
+  content:"";position:absolute;inset:-9px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff8fc0,#c4a5ff,#ffc7a0,#a6d6ff,#ff8fc0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:ring 8s linear infinite;
+}
+@keyframes ring{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-center>span{font:72px "Playfair Display";line-height:1}
+.hero-center b{font:18px "Playfair Display";letter-spacing:3px}
+.hero-center b span{color:#c08da9}
+.hero-center small{font-size:8px;letter-spacing:2px;margin-top:5px}
+.hero-sticker{position:absolute;inset-inline-start:8%;top:25px;background:#fff;border-radius:50%;width:70px;height:70px;display:grid;place-content:center;text-align:center;font:13px "Playfair Display","Cairo",serif;color:#b47d9e;box-shadow:0 6px 20px #9e6e8a28;transform:rotate(10deg);animation:wiggle 4s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-6deg) scale(1.06)}}
+.spark{position:absolute;color:#c18ba9;animation:twinkle 3s ease-in-out infinite}
+.s1{left:15%;top:50px;font-size:24px}
+.s2{right:15%;bottom:45px;font-size:28px;animation-delay:.8s}
+.s3{left:22%;bottom:35px;animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
+
+/* ================= SECTIONS ================= */
+.category-section,.shop-section{padding:65px 9%}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:14px}
+.section-heading h2,.contact-section h2{font-size:27px;margin:5px 0;color:#594455}
+.section-heading p,.product-count{font-size:12px;color:#8f778a}
+.categories{display:flex;gap:12px;flex-wrap:wrap}
+.category{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:25px;padding:10px 21px;color:#7a6576;font:13px "Cairo",sans-serif;cursor:pointer;transition:.25s;box-shadow:0 4px 14px #b07a9a12}
+.category span{margin-inline-end:7px;color:#b17e9d}
+.category:hover{transform:translateY(-2px)}
+.category:hover,.category.active{background:linear-gradient(135deg,#b783a3,#8f7bd6);color:white;border-color:transparent}
+.category.active span,.category:hover span{color:white}
+.shop-section{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,235,245,.4));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-block:1px solid rgba(255,255,255,.6)}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.product-card{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.9);transition:.3s;cursor:pointer;box-shadow:0 8px 26px #b07a9a18;animation:cardIn .6s ease both}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 20px 44px #8f60752e}
+.product-card:focus-visible{outline:2px solid #a97998;outline-offset:3px}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.product-image{height:255px;background:#f7eef2;position:relative;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product-card:hover .product-image img{transform:scale(1.07)}
+.new-tag{position:absolute;top:13px;inset-inline-start:13px;background:rgba(255,250,252,.9);color:#a97998;border-radius:20px;padding:5px 12px;font-size:10px;box-shadow:0 4px 12px #8f607522}
+.product-details{padding:17px 19px 19px}
+.product-category{font-size:10px;color:#b18aa1}
+.product-details h3{font-size:16px;margin:5px 0;color:#594455}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px}
+.price{font-weight:800;color:#9b6e8c;font-size:16px}
+.view-link{font-size:11px;color:#9d7890}
+.empty-state{text-align:center;padding:50px;color:#8f778a}
+.promise{margin:50px 9%;padding:27px 25px;border:1px solid rgba(255,255,255,.9);border-radius:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 34px #b07a9a18}
+.promise div{display:grid;grid-template-columns:40px 1fr;align-items:center;column-gap:10px}
+.promise div>span{grid-row:span 2;width:38px;height:38px;background:linear-gradient(135deg,#fbe3ee,#ece2ff);border-radius:50%;display:grid;place-items:center;color:#a97998}
+.promise b{font-size:12px}
+.promise small{font-size:10px;color:#8f7a89}
+.contact-section{margin:65px 9%;padding:42px 5%;border-radius:24px;background:linear-gradient(110deg,rgba(243,225,235,.85),rgba(236,226,255,.85),rgba(255,236,226,.85));background-size:200% 100%;animation:gradShift 14s ease infinite;border:1px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:0 14px 40px #b07a9a22}
+.contact-section p{font-size:12px;color:#7e6c7a}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap}
+.outline-btn{background:rgba(255,255,255,.4);border:1px solid #b88aa5;color:#8e6682;box-shadow:none}
+.outline-btn:hover{background:#fff}
+.footer-brand{font:28px "Playfair Display";color:#9e7290;text-decoration:none}
+footer{text-align:center;padding:35px 15px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#8f7a89}
+footer p{font-size:12px}
+footer small{font-size:10px}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ================= MODAL ================= */
+.modal-backdrop{position:fixed;inset:0;background:#352735b3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.product-modal{position:relative;background:#fffafc;border-radius:22px;max-width:780px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;max-height:90vh;overflow-y:auto;animation:cardIn .35s ease both}
+.close-modal{position:absolute;top:12px;inset-inline-end:14px;z-index:2;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:23px;color:#8d6a80;cursor:pointer;box-shadow:0 3px 10px #0002}
+.modal-image-wrap{min-height:400px;background:#f5eaf0}
+.modal-image-wrap img{width:100%;height:100%;object-fit:cover}
+.modal-info{padding:42px 30px;display:flex;flex-direction:column;align-items:flex-start}
+.modal-info h2{font-size:24px;margin:8px 0;color:#594455}
+.modal-info p{font-size:13px;color:#7e6c7a;line-height:2}
+.modal-price{font-size:22px;color:#9b6e8c;margin:8px 0 18px}
+.modal-info label{font-size:12px;margin-bottom:8px}
+.quantity{display:flex;border:1px solid #ead9e3;border-radius:25px;overflow:hidden;margin-bottom:20px;direction:ltr}
+.quantity button{border:0;background:#f5e5ed;color:#805b72;width:35px;font-size:19px;cursor:pointer}
+.quantity input{width:48px;text-align:center;border:0;background:white;font:14px "Cairo";outline:0}
+.order-btn{width:100%;font-size:12px;gap:8px}
+.payment-note{font-size:10px;color:#8f7a89;margin-top:12px;line-height:1.8}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:800px){
+  .header{padding:10px 5%;flex-wrap:wrap;justify-content:space-between}
+  .header nav{order:3;width:100%;justify-content:center;gap:16px}
+  .header nav a{font-size:12px}
+  .bag{display:none}
+  .hero{padding:50px 7%;grid-template-columns:1fr;text-align:center}
+  .hero-copy p{margin-right:auto;margin-left:auto}
+  .hero-art{height:280px;grid-row:1}
+  .hero h1{font-size:34px}
+  .hero-note{margin-bottom:5px}
+  .category-section,.shop-section{padding:45px 6%}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .product-image{height:210px}
+  .promise{margin:35px 6%;padding:20px;grid-template-columns:1fr}
+  .contact-section{margin:40px 6%;display:block;text-align:center}
+  .contact-actions{justify-content:center;margin-top:20px}
+  .section-heading h2{font-size:23px}
+  .cursor-glow{display:none}
+}
+@media(max-width:520px){
+  .brand{font-size:21px}
+  .brand-mark{width:33px;height:33px}
+  .hero-art{height:245px}
+  .hero-center{width:170px;height:170px}
+  .orbit-one{width:260px;height:220px}
+  .orbit-two{height:260px;width:220px}
+  .section-heading{align-items:start;gap:10px}
+  .section-heading p{display:none}
+  .product-grid{grid-template-columns:1fr 1fr}
+  .product-image{height:165px}
+  .product-details{padding:12px}
+  .product-details h3{font-size:13px}
+  .price{font-size:14px}
+  .view-link{font-size:10px}
+  .categories{gap:8px}
+  .category{padding:8px 13px;font-size:11px}
+  .product-modal{grid-template-columns:1fr;max-width:420px}
+  .modal-image-wrap{min-height:220px;height:220px}
+  .modal-info{padding:24px}
+  .modal-info h2{font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}

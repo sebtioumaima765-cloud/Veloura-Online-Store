@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7dce8">
+  <title>Veloura | تفاصيل صغيرة، أناقة كبيرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-fx" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    <span class="bg-dots"></span>
+  </div>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <div class="announcement" data-i18n="announce"></div>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Veloura home"><span class="brand-mark">V</span><span>Veloura<small data-i18n="brand_tag"></small></span></a>
+    <nav>
+      <a href="#home" data-i18n="nav_home"></a><a href="#shop" data-i18n="nav_shop"></a><a href="#categories" data-i18n="nav_cats"></a><a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="bag" href="#shop"><bdi data-i18n="shop_now"></bdi> <span>♡</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="hero_eyebrow"></span>
+        <h1 data-i18n-html="hero_title"></h1>
+        <p data-i18n="hero_text"></p>
+        <a class="primary-btn" href="#shop"><bdi data-i18n="hero_btn"></bdi> <span class="arrow" data-i18n="arrow"></span></a>
+        <div class="hero-note"><span>✧</span> <bdi data-i18n="hero_note"></bdi></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="hero-sticker" data-i18n-html="sticker"></div>
+        <div class="hero-center"><span>V</span><b>VEL<span>OURA</span></b><small data-i18n="hero_glow"></small></div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+      </div>
+    </section>
+
+    <section class="category-section reveal" id="categories">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="cats_eyebrow"></span><h2 data-i18n="cats_title"></h2></div><p data-i18n="cats_sub"></p></div>
+      <div class="categories">
+        <button class="category active" data-category="all"><span>✧</span> <bdi data-i18n="cat_all"></bdi></button>
+        <button class="category" data-category="watches"><span>◷</span> <bdi data-i18n="cat_watches"></bdi></button>
+        <button class="category" data-category="perfumes"><span>♧</span> <bdi data-i18n="cat_perfumes"></bdi></button>
+        <button class="category" data-category="accessories"><span>♡</span> <bdi data-i18n="cat_accessories"></bdi></button>
+        <button class="category" data-category="makeup"><span>✿</span> <bdi data-i18n="cat_makeup"></bdi></button>
+        <button class="category" data-category="gifts"><span>🎀</span> <bdi data-i18n="cat_gifts"></bdi></button>
+      </div>
+    </section>
+
+    <section class="shop-section reveal" id="shop">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="shop_eyebrow"></span><h2 data-i18n="shop_title"></h2></div><span class="product-count" id="productCount"></span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden data-i18n="empty"></div>
+    </section>
+
+    <section class="promise reveal">
+      <div><span>♡</span><b data-i18n="promise1_t"></b><small data-i18n="promise1_s"></small></div>
+      <div><span>✧</span><b data-i18n="promise2_t"></b><small data-i18n="promise2_s"></small></div>
+      <div><span>🎀</span><b data-i18n="promise3_t"></b><small data-i18n="promise3_s"></small></div>
+    </section>
+
+    <section class="contact-section reveal" id="contact">
+      <div><span class="eyebrow" data-i18n="contact_eyebrow"></span><h2 data-i18n="contact_title"></h2><p data-i18n="contact_text"></p></div>
+      <div class="contact-actions">
+        <a class="primary-btn" href="https://wa.me/213696568487" target="_blank" rel="noopener">WhatsApp <span class="arrow">↗</span></a>
+        <a class="outline-btn" href="https://www.instagram.com/veloura8341/" target="_blank" rel="noopener">Instagram @veloura8341 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#home">Veloura</a><p data-i18n="footer_slogan"></p><small>© <span id="year"></span> Veloura. <bdi data-i18n="rights"></bdi></small></footer>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-image-wrap"><img id="modalImage" src="" alt=""></div>
+      <div class="modal-info"><span class="eyebrow" id="modalCategory"></span><h2 id="modalName"></h2><p id="modalDescription"></p><strong class="modal-price" id="modalPrice"></strong>
+        <label for="quantity" data-i18n="qty"></label><div class="quantity"><button id="minusQty" type="button">−</button><input id="quantity" type="number" min="1" max="99" value="1"><button id="plusQty" type="button">+</button></div>
+        <button class="primary-btn order-btn" id="orderNow"><bdi data-i18n="order_btn"></bdi> <span class="arrow">↗</span></button>
+        <small class="payment-note" data-i18n="pay_note"></small>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
